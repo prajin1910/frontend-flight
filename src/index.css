@@ -1,0 +1,968 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;200;300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&display=swap');
+@import 'leaflet/dist/leaflet.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles with theme support and enhanced performance */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html {
+    @apply scroll-smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    /* Enhanced scroll performance */
+    scroll-behavior: smooth;
+    overscroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-white dark:bg-secondary-950 text-secondary-900 dark:text-secondary-100 font-sans transition-colors duration-300;
+    color: #111827;
+    line-height: 1.6;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    /* Enhanced scrolling and performance */
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    /* Hardware acceleration for smooth scrolling */
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+  
+  body.dark {
+    color: #f9fafb;
+  }
+  
+  /* Professional scrollbar with enhanced design */
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-secondary-100 dark:bg-secondary-800;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-secondary-300 dark:bg-secondary-600 rounded-full;
+    transition: background-color 0.2s ease;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-secondary-400 dark:bg-secondary-500;
+  }
+}
+
+/* Professional component styles */
+@layer components {
+  /* Enhanced button styles with premium animations */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-4 py-2.5 sm:px-6 sm:py-3 md:px-6 md:py-3 lg:px-6 lg:py-3 text-xs sm:text-sm md:text-sm lg:text-sm font-semibold text-white bg-gradient-to-r from-primary-600 via-primary-600 to-primary-700 hover:from-primary-700 hover:via-primary-700 hover:to-primary-800 dark:from-primary-500 dark:via-primary-500 dark:to-primary-600 dark:hover:from-primary-600 dark:hover:via-primary-600 dark:hover:to-primary-700 border border-transparent rounded-lg sm:rounded-xl md:rounded-lg lg:rounded-lg shadow-large hover:shadow-extra-large focus:outline-none focus:ring-4 focus:ring-primary-500/30 dark:focus:ring-primary-400/30 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-[1.02] hover:-translate-y-0.5;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.6s;
+  }
+  
+  .btn-primary:hover::before {
+    left: 100%;
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-4 py-2.5 sm:px-6 sm:py-3 md:px-6 md:py-3 lg:px-6 lg:py-3 text-xs sm:text-sm md:text-sm lg:text-sm font-semibold text-secondary-700 dark:text-secondary-200 bg-white dark:bg-secondary-800 border-2 border-secondary-300 dark:border-secondary-600 rounded-lg sm:rounded-xl md:rounded-lg lg:rounded-lg shadow-medium hover:bg-secondary-50 dark:hover:bg-secondary-700 hover:shadow-large hover:border-primary-400 dark:hover:border-primary-500 focus:outline-none focus:ring-4 focus:ring-primary-500/30 dark:focus:ring-primary-400/30 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-[1.02] hover:-translate-y-0.5;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .btn-secondary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(59,130,246,0.1), transparent);
+    transition: left 0.6s;
+  }
+  
+  .btn-secondary:hover::before {
+    left: 100%;
+  }
+  
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-3 py-2 sm:px-4 sm:py-2.5 md:px-4 md:py-2.5 lg:px-4 lg:py-2.5 text-xs sm:text-sm md:text-sm lg:text-sm font-semibold text-secondary-700 dark:text-secondary-200 bg-transparent hover:bg-secondary-100 dark:hover:bg-secondary-800 rounded-lg sm:rounded-xl md:rounded-lg lg:rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed hover:scale-105;
+  }
+  
+  .btn-success {
+    @apply inline-flex items-center justify-center px-4 py-2.5 sm:px-6 sm:py-3 md:px-6 md:py-3 lg:px-6 lg:py-3 text-xs sm:text-sm md:text-sm lg:text-sm font-semibold text-white bg-gradient-to-r from-success-500 via-success-600 to-success-700 hover:from-success-600 hover:via-success-700 hover:to-success-800 border border-transparent rounded-lg sm:rounded-xl md:rounded-lg lg:rounded-lg shadow-large hover:shadow-extra-large focus:outline-none focus:ring-4 focus:ring-success-500/30 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-[1.02] hover:-translate-y-0.5;
+  }
+  
+  .btn-danger {
+    @apply inline-flex items-center justify-center px-4 py-2.5 sm:px-6 sm:py-3 md:px-6 md:py-3 lg:px-6 lg:py-3 text-xs sm:text-sm md:text-sm lg:text-sm font-semibold text-white bg-gradient-to-r from-error-500 via-error-600 to-error-700 hover:from-error-600 hover:via-error-700 hover:to-error-800 border border-transparent rounded-lg sm:rounded-xl md:rounded-lg lg:rounded-lg shadow-large hover:shadow-extra-large focus:outline-none focus:ring-4 focus:ring-error-500/30 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-[1.02] hover:-translate-y-0.5;
+  }
+  
+  .btn-error {
+    @apply inline-flex items-center justify-center px-4 py-2.5 sm:px-6 sm:py-3 md:px-6 md:py-3 lg:px-6 lg:py-3 text-xs sm:text-sm md:text-sm lg:text-sm font-semibold text-white bg-gradient-to-r from-red-500 via-red-600 to-red-700 hover:from-red-600 hover:via-red-700 hover:to-red-800 border border-transparent rounded-lg sm:rounded-xl md:rounded-lg lg:rounded-lg shadow-large hover:shadow-extra-large focus:outline-none focus:ring-4 focus:ring-red-500/30 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-[1.02] hover:-translate-y-0.5;
+  }
+  
+  /* Enhanced card styles with professional glass morphism */
+  .card {
+    @apply bg-white/95 dark:bg-secondary-900/95 border border-secondary-200/60 dark:border-secondary-700/60 rounded-xl sm:rounded-2xl md:rounded-xl lg:rounded-xl shadow-large dark:shadow-2xl backdrop-blur-lg transition-all duration-300;
+    position: relative;
+  }
+  
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  
+  .card-elevated {
+    @apply bg-white/95 dark:bg-secondary-900/95 border border-secondary-200/60 dark:border-secondary-700/60 rounded-xl sm:rounded-2xl md:rounded-xl lg:rounded-xl shadow-extra-large hover:shadow-extra-large dark:shadow-2xl transition-all duration-300 hover:-translate-y-1;
+    position: relative;
+    backdrop-filter: blur(20px);
+  }
+  
+  .card-elevated::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(59,130,246,0.05) 0%, rgba(59,130,246,0.02) 100%);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  
+  .card-interactive {
+    @apply bg-white/95 dark:bg-secondary-900/95 border border-secondary-200/60 dark:border-secondary-700/60 rounded-xl sm:rounded-2xl md:rounded-xl lg:rounded-xl shadow-large hover:shadow-extra-large dark:shadow-2xl hover:border-primary-300/60 dark:hover:border-primary-600/60 cursor-pointer transition-all duration-300 transform hover:scale-[1.02] hover:-translate-y-1;
+    position: relative;
+    backdrop-filter: blur(20px);
+  }
+  
+  .card-interactive::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(59,130,246,0.03) 0%, rgba(59,130,246,0.01) 100%);
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .card-interactive:hover::before {
+    opacity: 1;
+  }
+  
+  /* Professional input styles with enhanced focus states */
+  .input-field {
+    @apply w-full px-3 py-2.5 sm:px-4 sm:py-3 md:px-4 md:py-3 lg:px-4 lg:py-3 text-sm bg-white/90 dark:bg-secondary-800/90 border-2 border-secondary-200 dark:border-secondary-600 rounded-lg sm:rounded-xl md:rounded-lg lg:rounded-lg placeholder-secondary-500 dark:placeholder-secondary-400 text-secondary-900 dark:text-secondary-100 focus:outline-none focus:ring-4 focus:ring-primary-500/20 focus:border-primary-500 dark:focus:border-primary-400 transition-all duration-300 hover:border-secondary-300 dark:hover:border-secondary-500 backdrop-blur-sm;
+    position: relative;
+  }
+  
+  .input-large {
+    @apply w-full px-4 py-3 sm:px-6 sm:py-4 md:px-5 md:py-3.5 lg:px-5 lg:py-3.5 text-base sm:text-lg md:text-base lg:text-base bg-white/90 dark:bg-secondary-800/90 border-2 border-secondary-200 dark:border-secondary-600 rounded-lg sm:rounded-xl md:rounded-lg lg:rounded-lg placeholder-secondary-500 dark:placeholder-secondary-400 text-secondary-900 dark:text-secondary-100 focus:outline-none focus:ring-4 focus:ring-primary-500/20 focus:border-primary-500 dark:focus:border-primary-400 transition-all duration-300 hover:border-secondary-300 dark:hover:border-secondary-500 backdrop-blur-sm;
+  }
+
+  .plane-icon {
+    background: transparent !important;
+    border: none !important;
+  }
+
+  .sun-icon {
+    background: transparent !important;
+    border: none !important;
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.1);
+      opacity: 0.9;
+    }
+  }
+
+  .seat-recommended-sun {
+    @apply ring-4 ring-yellow-400 dark:ring-yellow-600 animate-pulse;
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.6);
+  }
+
+  .seat-recommended-shade {
+    @apply ring-4 ring-blue-400 dark:ring-blue-600;
+    box-shadow: 0 0 20px rgba(96, 165, 250, 0.5);
+  }
+
+  .seat-recommended-aisle {
+    @apply ring-4 ring-green-400 dark:ring-green-600;
+    box-shadow: 0 0 20px rgba(74, 222, 128, 0.5);
+  }
+
+  /* Hide default calendar icons and improve date input styling */
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    background: transparent;
+    bottom: 0;
+    color: transparent;
+    cursor: pointer;
+    height: auto;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: auto;
+  }
+
+  /* For Firefox */
+  input[type="date"]::-moz-calendar-picker-indicator {
+    background: transparent;
+    color: transparent;
+  }
+
+  /* Custom date input container */
+  .date-input-container {
+    position: relative;
+  }
+  
+  /* Enhanced flight card with mobile responsiveness */
+  .flight-card {
+    @apply bg-white dark:bg-secondary-900 border border-secondary-200/60 dark:border-secondary-700/60 rounded-xl sm:rounded-2xl md:rounded-xl lg:rounded-xl shadow-large hover:shadow-extra-large dark:shadow-2xl hover:border-primary-300/60 dark:hover:border-primary-600/60 cursor-pointer transition-all duration-300 transform hover:scale-[1.02] hover:-translate-y-1 backdrop-blur-sm;
+  }
+  
+  /* Professional navigation styles with mobile responsiveness */
+  .nav-link {
+    @apply px-2 py-1.5 sm:px-3 sm:py-2 md:px-3 md:py-2 lg:px-3 lg:py-2 text-xs sm:text-sm md:text-sm lg:text-sm font-medium text-secondary-700 dark:text-secondary-200 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-secondary-100/60 dark:hover:bg-secondary-800/60 rounded-lg sm:rounded-xl md:rounded-lg lg:rounded-lg transition-all duration-300 backdrop-blur-sm;
+  }
+  
+  /* Enhanced table styles */
+  .table-header {
+    @apply bg-secondary-50/80 dark:bg-secondary-800/80 backdrop-blur-sm;
+  }
+  
+  .table-row {
+    @apply hover:bg-secondary-50/60 dark:hover:bg-secondary-800/60 transition-all duration-200;
+  }
+  
+  /* Seat selection styles with dark mode and mobile responsiveness */
+  .seat {
+    @apply w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 rounded-lg border-2 cursor-pointer transition-all duration-200 flex items-center justify-center text-xs font-medium shadow-sm;
+  }
+  
+  .seat-available {
+    @apply border-secondary-300 dark:border-secondary-600 bg-white dark:bg-secondary-800 hover:border-primary-400 hover:bg-primary-50 dark:hover:border-primary-500 dark:hover:bg-primary-900/20 text-secondary-700 dark:text-secondary-300;
+  }
+  
+  .seat-selected {
+    @apply border-primary-600 bg-primary-600 text-white shadow-medium;
+  }
+  
+  .seat-occupied {
+    @apply border-red-600 bg-red-600 text-white cursor-not-allowed;
+    position: relative;
+  }
+  
+  .seat-occupied::before {
+    content: '✕';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-weight: bold;
+    font-size: 0.75rem;
+  }
+  
+  .seat-blocked {
+    @apply border-secondary-400 dark:border-secondary-600 bg-secondary-400 dark:bg-secondary-600 text-white cursor-not-allowed;
+  }
+  
+  /* Badge styles */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 text-xs font-medium rounded-full;
+  }
+  
+  .badge-primary {
+    @apply badge bg-primary-100 dark:bg-primary-900 text-primary-800 dark:text-primary-200;
+  }
+  
+  .badge-success {
+    @apply badge bg-success-100 dark:bg-success-900 text-success-800 dark:text-success-200;
+  }
+  
+  .badge-warning {
+    @apply badge bg-warning-100 dark:bg-warning-900 text-warning-800 dark:text-warning-200;
+  }
+  
+  .badge-error {
+    @apply badge bg-error-100 dark:bg-error-900 text-error-800 dark:text-error-200;
+  }
+  
+  /* Loading states */
+  .spinner {
+    @apply inline-block w-8 h-8 border-4 border-primary-200 dark:border-primary-800 border-r-primary-600 dark:border-r-primary-400 rounded-full animate-spin;
+  }
+  
+  .spinner-sm {
+    @apply inline-block w-5 h-5 border-2 border-secondary-200 dark:border-secondary-700 border-r-secondary-600 dark:border-r-secondary-400 rounded-full animate-spin;
+  }
+  
+  .skeleton {
+    @apply animate-pulse bg-secondary-200 dark:bg-secondary-700 rounded;
+  }
+  
+  /* Glass morphism effects */
+  .glass {
+    @apply bg-white/80 dark:bg-secondary-900/80 backdrop-blur-xl border border-white/20 dark:border-secondary-700/50;
+  }
+  
+  .glass-card {
+    @apply glass rounded-2xl shadow-large;
+  }
+  
+  /* Professional gradients */
+  .gradient-primary {
+    @apply bg-gradient-to-r from-primary-600 to-primary-700 dark:from-primary-500 dark:to-primary-600;
+  }
+  
+  .gradient-bg {
+    background: linear-gradient(135deg, #f8fafc 0%, #ffffff 25%, #f1f5f9 50%, #ffffff 75%, #f8fafc 100%);
+  }
+  
+  .dark .gradient-bg {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #0f172a 50%, #1e293b 75%, #0f172a 100%);
+  }
+  
+  /* Enhanced glass morphism effects */
+  .glass {
+    @apply bg-white/80 dark:bg-secondary-900/80 backdrop-blur-xl border border-white/20 dark:border-secondary-700/50;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  }
+  
+  .glass-card {
+    @apply glass rounded-2xl shadow-large;
+    position: relative;
+  }
+  
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.1) 100%);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  
+  /* Premium flight card styles */
+  .flight-card {
+    @apply bg-white/95 dark:bg-secondary-900/95 border border-secondary-200/60 dark:border-secondary-700/60 rounded-xl sm:rounded-2xl md:rounded-xl lg:rounded-xl shadow-large hover:shadow-extra-large dark:shadow-2xl hover:border-primary-300/60 dark:hover:border-primary-600/60 cursor-pointer transition-all duration-500 transform hover:scale-[1.02] hover:-translate-y-2 backdrop-blur-lg;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .flight-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(59,130,246,0.03) 0%, rgba(59,130,246,0.01) 50%, rgba(59,130,246,0.03) 100%);
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  
+  .flight-card:hover::before {
+    opacity: 1;
+  }
+  
+  .flight-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+    opacity: 0;
+    transition: all 0.8s ease;
+    transform: rotate(45deg);
+  }
+  
+  .flight-card:hover::after {
+    opacity: 1;
+    transform: rotate(45deg) translate(50%, 50%);
+  }
+}
+
+/* Animation utilities */
+@layer utilities {
+  .animate-in {
+    @apply animate-fade-in-up;
+  }
+  
+  .hover-lift {
+    @apply transition-transform duration-200 hover:-translate-y-1;
+  }
+  
+  .hover-scale {
+    @apply transition-transform duration-200 hover:scale-105;
+  }
+  
+  .hover-glow {
+    @apply transition-all duration-200 hover:shadow-large hover:shadow-primary-500/25;
+  }
+  
+  /* LinkedIn-style sidebar animations */
+  .sidebar-enter {
+    transform: translateX(-100%);
+  }
+  
+  .sidebar-enter-active {
+    transform: translateX(0);
+    transition: transform 300ms ease-out;
+  }
+  
+  .sidebar-exit {
+    transform: translateX(0);
+  }
+  
+  .sidebar-exit-active {
+    transform: translateX(-100%);
+    transition: transform 300ms ease-in;
+  }
+}
+
+/* Seat selection styles */
+@layer components {
+  .seat {
+    @apply w-8 h-8 md:w-10 md:h-10 flex items-center justify-center text-xs md:text-sm font-medium border-2 rounded cursor-pointer transition-all duration-200;
+  }
+  
+  .seat-available {
+    @apply bg-white dark:bg-secondary-800 border-secondary-300 dark:border-secondary-600 text-secondary-700 dark:text-secondary-300 hover:border-primary-500 hover:bg-primary-50 dark:hover:bg-primary-900/20;
+  }
+  
+  .seat-selected {
+    @apply bg-primary-500 border-primary-500 text-white shadow-md;
+  }
+  
+  .seat-occupied {
+    @apply bg-error-100 dark:bg-error-900/30 border-error-300 dark:border-error-600 text-error-600 dark:text-error-400 cursor-not-allowed;
+  }
+  
+  .seat-blocked {
+    @apply bg-secondary-200 dark:bg-secondary-700 border-secondary-300 dark:border-secondary-600 text-secondary-500 dark:text-secondary-400 cursor-not-allowed;
+  }
+}
+
+/* Enhanced animations and smooth scrolling utilities */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes smoothFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes smoothPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+@keyframes smoothSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.5s ease-out;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-fade-in-down {
+  animation: fadeInDown 0.3s ease-out;
+}
+
+.animate-smooth-float {
+  animation: smoothFloat 3s ease-in-out infinite;
+}
+
+.animate-smooth-pulse {
+  animation: smoothPulse 2s ease-in-out infinite;
+}
+
+.animate-smooth-slide-up {
+  animation: smoothSlideUp 0.8s ease-out;
+}
+
+/* Smooth scroll behavior for all elements */
+* {
+  scroll-behavior: smooth !important;
+}
+
+/* Enhanced smooth scrolling utilities */
+.smooth-scroll {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  overflow-scrolling: touch;
+}
+
+/* Hardware acceleration for better performance */
+.gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+  will-change: transform, opacity;
+}
+
+/* Smooth transitions for all interactive elements */
+.smooth-transition {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.smooth-transition-fast {
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.smooth-transition-slow {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Professional shadows with improved performance */
+.shadow-soft {
+  box-shadow: 0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04);
+}
+
+.shadow-medium {
+  box-shadow: 0 4px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.shadow-large {
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1), 0 2px 10px -2px rgba(0, 0, 0, 0.04);
+}
+
+.shadow-extra-large {
+  box-shadow: 0 20px 60px -10px rgba(0, 0, 0, 0.15), 0 8px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* Performance optimizations for entire app */
+.performance-optimized {
+  /* Enable hardware acceleration */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+  /* Improve text rendering */
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Smooth scrolling */
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Optimized animations with hardware acceleration */
+.optimized-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, opacity, box-shadow;
+}
+
+.optimized-hover:hover {
+  transform: translateZ(0) scale(1.05) translateY(-2px);
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Enhanced smooth scroll for webkit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Dark mode scrollbar */
+.dark ::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Force high z-index for dropdowns */
+[class*="absolute"][class*="top-full"] {
+  z-index: 9999;
+}
+
+/* Toast notifications with dark mode */
+.toast-success {
+  @apply bg-success-500 text-white;
+}
+
+.toast-error {
+  @apply bg-error-500 text-white;
+}
+
+.toast-warning {
+  @apply bg-warning-500 text-white;
+}
+
+.toast-info {
+  @apply bg-primary-500 text-white;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-only {
+    display: block !important;
+  }
+  
+  body {
+    background: white !important;
+  }
+}
+
+/* Basic seat styles without color changing recommendations */
+
+/* AI Recommendation Modal Enhancements */
+.ai-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 50;
+  overflow-y: auto;
+  padding-top: 80px; /* Space for navbar */
+  padding-bottom: 2rem;
+}
+
+/* Mobile spacing improvements */
+@media (max-width: 768px) {
+  /* Main container spacing */
+  .max-w-7xl {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+  
+  /* Card spacing */
+  .card {
+    margin-left: 0.25rem !important;
+    margin-right: 0.25rem !important;
+    padding: 1rem !important;
+  }
+  
+  /* Grid spacing */
+  .grid {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+  
+  /* Seat map responsive improvements */
+  .seat {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 10px !important;
+  }
+  
+  /* Page content spacing */
+  .seat-selection-page > * {
+    margin-left: 0.5rem !important;
+    margin-right: 0.5rem !important;
+  }
+  
+  /* Prevent edge touching */
+  .seat-selection-page {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+    padding-bottom: 3rem !important;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Even tighter spacing for small screens */
+  .max-w-7xl {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+  
+  .card {
+    margin-left: 0.125rem !important;
+    margin-right: 0.125rem !important;
+    padding: 0.75rem !important;
+  }
+  
+  .seat {
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 9px !important;
+  }
+  
+  /* Page headings spacing */
+  h1, h2, h3 {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+  
+  /* Button spacing */
+  .btn-primary, .btn-secondary {
+    margin-left: 0.5rem !important;
+    margin-right: 0.5rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+  
+  /* Flight header mobile spacing */
+  .flight-header {
+    margin-left: 0.25rem !important;
+    margin-right: 0.25rem !important;
+  }
+  
+  /* Seat map container */
+  .seat-map-container {
+    padding-left: 0.25rem !important;
+    padding-right: 0.25rem !important;
+  }
+  
+  /* Prevent any content from touching edges */
+  .seat-selection-page {
+    padding-left: 0.25rem !important;
+    padding-right: 0.25rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+  
+  /* Grid layout adjustments */
+  .grid {
+    margin-left: 0.25rem !important;
+    margin-right: 0.25rem !important;
+  }
+}
+
+/* Profile page specific navbar fix */
+.profile-page-navbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+}
+
+/* Profile page responsive improvements */
+@media (max-width: 768px) {
+  .profile-page {
+    padding-top: 80px !important;
+  }
+  
+  .profile-page .lg\\:sticky {
+    position: relative !important;
+    top: auto !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .profile-page {
+    padding-top: 80px !important;
+  }
+}
+
+.ai-modal-content {
+  position: relative;
+  margin: 0 auto;
+  max-width: 56rem; /* max-w-4xl */
+  max-height: 85vh;
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  transform: translateY(0);
+  animation: slideInFromTop 0.3s ease-out;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ai-modal-content {
+    background: #1f2937; /* gray-800 */
+  }
+}
+
+@keyframes slideInFromTop {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* AI Recommendation text formatting */
+.ai-recommendation-text {
+  white-space: pre-line;
+  line-height: 1.6;
+}
+
+.ai-recommendation-text strong {
+  font-weight: 600;
+  color: inherit;
+}
+
+/* Mobile responsiveness: Extra space above hero title on small screens */
+@media (max-width: 640px) {
+  .hero-title-mobile {
+    margin-top: 2rem !important;
+  }
+  
+  .ai-modal-overlay {
+    padding-top: 70px; /* Smaller navbar on mobile */
+    padding-bottom: 1rem;
+  }
+  
+  .ai-modal-content {
+    max-height: 85vh;
+    margin: 0 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title-mobile {
+    margin-top: 3rem !important;
+  }
+  
+  .ai-modal-overlay {
+    padding-top: 65px; /* Even smaller navbar on very small screens */
+  }
+  
+  .ai-modal-content {
+    margin: 0 0.5rem;
+    max-height: 90vh;
+  }
+}
