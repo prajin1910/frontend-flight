@@ -2,7 +2,7 @@ import axios from 'axios';
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || 
   (process.env.NODE_ENV === 'production' 
-    ? 'https://your-backend-app.onrender.com/api' 
+    ? 'https://backend-flight-1-71zi.onrender.com/api' 
     : 'http://localhost:5000/api');
 
 // Create axios instance
